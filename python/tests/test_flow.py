@@ -55,12 +55,14 @@ class FlowTests(unittest.TestCase):
     def test_pressure_integral(self):
         U, R = 1.8, .7
         t = np.arange(720)*np.pi/360
-        for Gamma in (-4., 0., 4.):
-            _, _, u, v = cylinder(R*np.cos(t), R*np.sin(t), U, R, Gamma)
-            cp = 1 - (u*u + v*v)/U**2
-            cl = -np.pi*np.mean(cp*np.sin(t))
-            cd = -np.pi*np.mean(cp*np.cos(t))
-            assert_allclose([cl, cd], [Gamma/(U*R), 0], atol=1e-13)
+        for Gamma in (-4., 0., 4., 5*np.pi*U*R):
+            for alpha in range(-180, 181, 30):
+                _, _, u, v = cylinder(R*np.cos(t), R*np.sin(t), U, R, Gamma, alpha)
+                cp = 1 - (u*u + v*v)/U**2
+                angle = t - np.deg2rad(alpha)
+                cl = -np.pi*np.mean(cp*np.sin(angle))
+                cd = -np.pi*np.mean(cp*np.cos(angle))
+                assert_allclose([cl, cd], [Gamma/(U*R), 0], rtol=0, atol=1e-13)
 
     def test_mask(self):
         for key, row in [('sources', [0, 0, 1]), ('vortices', [0, 0, 1]),
