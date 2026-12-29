@@ -28,3 +28,7 @@ python -m unittest discover -s python/tests
 ```
 
 For Jupyter, install `".[notebook]"` in place of `".[plot]"` and run `jupyter lab notebooks/potential_flow.ipynb`.
+
+## Use and attribution
+
+These examples are intended for education and numerical experimentation. The [MIT License](LICENSE) covers the original code, including notebook code cells. Original notes, notebook text and illustrations by Abhiyan Paudel are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Third-party material retains its original terms.
